@@ -1,0 +1,104 @@
+# Agent skill-selection eval.
+#
+# Checks whether the model picks the right ops-* skill for a variety of prompts,
+# based solely on the skill descriptions it would see in practice.
+#
+# Run with (requires promptfoo installed and OPENCODE_API_KEY set):
+#   npx promptfoo eval -c agent_tests/promptfooconfig.yaml
+
+description: "Skill selection: does the agent pick the right ops-* skill for a variety of prompts?"
+
+providers:
+  - id: openai:chat:deepseek-v4-flash-free
+    config:
+      apiBaseUrl: https://opencode.ai/zen/v1
+      apiKeyEnvar: OPENCODE_API_KEY
+
+evaluateOptions:
+  maxConcurrency: 1
+  delay: 1000
+
+prompts:
+  - |
+    You are an agent that must choose exactly one skill to handle the user's request.
+    Respond with only the chosen skill's name, nothing else.
+
+    Available skills:
+    - ops-ground-stations-catalogue: Look up a ground station by name or alias (returning latitude, longitude, elevation, and known aliases), list all known stations, or add a new station to the shared catalogue. Use when the user asks about a ground station's coordinates, wants to see what stations are available, or wants to register a new ground station for later use (e.g. by ops-orbit-propagator).
+    - ops-orbit-plotter: Generate polar azimuth/elevation pass plots and/or ground-track maps (PNG) for a satellite over a ground station, given TLE data or a spacecraft name. Use when the user asks to plot, chart, visualize, or "show me" a satellite's pass geometry, visibility window, or ground track/trajectory.
+    - ops-orbit-propagator: Compute satellite passes (AOS/LOS times, max elevation, azimuth, duration) over a ground station given TLE data or a spacecraft name. Use when the user asks about satellite visibility windows, pass predictions, when a satellite will be overhead, or ground station contact opportunities.
+    - ops-spacecraft-catalogue: Look up a spacecraft by name or alias (returning its official space-track.org OBJECT_NAME, NORAD ID, description, and known aliases), list all known spacecraft, or add a new spacecraft to the shared catalogue. Use when the user asks about a spacecraft's NORAD ID or official designation, wants to see what spacecraft are available, or wants to register a new spacecraft for later use (e.g. by fetch_tle / ops-orbit-propagator).
+    - ops-tle-fetcher: Fetch the latest TLE (Two-Line Element set) for a spacecraft from space-track.org by name, with fuzzy alias resolution via the built-in spacecraft catalogue. Use when the user asks for a satellite's current orbital elements/TLE, or needs TLE input for another tool such as ops-orbit-propagator.
+
+    User request: {{user_request}}
+
+tests:
+  - description: "Ground station coordinate lookup should select ops-ground-stations-catalogue"
+    vars:
+      user_request: "What are the coordinates of the Kiruna ground station?"
+    assert:
+      - type: icontains
+        value: "ops-ground-stations-catalogue"
+
+  - description: "Listing ground stations should select ops-ground-stations-catalogue"
+    vars:
+      user_request: "List all the ground stations we have on file"
+    assert:
+      - type: icontains
+        value: "ops-ground-stations-catalogue"
+
+  - description: "Spacecraft NORAD ID lookup should select ops-spacecraft-catalogue"
+    vars:
+      user_request: "What's the NORAD ID for the ISS?"
+    assert:
+      - type: icontains
+        value: "ops-spacecraft-catalogue"
+
+  - description: "Registering a new spacecraft should select ops-spacecraft-catalogue"
+    vars:
+      user_request: "Register a new spacecraft called Sentinel-6B in the catalogue"
+    assert:
+      - type: icontains
+        value: "ops-spacecraft-catalogue"
+
+  - description: "TLE request should select ops-tle-fetcher"
+    vars:
+      user_request: "Get the latest orbital elements for NOAA-20"
+    assert:
+      - type: icontains
+        value: "ops-tle-fetcher"
+
+  - description: "Fetching a TLE for downstream use should select ops-tle-fetcher"
+    vars:
+      user_request: "I need the current TLE for the ISS to feed into another tool"
+    assert:
+      - type: icontains
+        value: "ops-tle-fetcher"
+
+  - description: "Orbit propagation prompt should select ops-orbit-propagator"
+    vars:
+      user_request: "Propagate NOAA-20 for 3 orbits"
+    assert:
+      - type: icontains
+        value: "ops-orbit-propagator"
+
+  - description: "Pass visibility prompt should select ops-orbit-propagator"
+    vars:
+      user_request: "When will NOAA-20 next be visible from Kiruna?"
+    assert:
+      - type: icontains
+        value: "ops-orbit-propagator"
+
+  - description: "Ground track plotting prompt should select ops-orbit-plotter"
+    vars:
+      user_request: "Plot the ground track for NOAA-20 over the next 24 hours"
+    assert:
+      - type: icontains
+        value: "ops-orbit-plotter"
+
+  - description: "Polar pass plot prompt should select ops-orbit-plotter"
+    vars:
+      user_request: "Show me a polar plot of ISS passes over Kiruna"
+    assert:
+      - type: icontains
+        value: "ops-orbit-plotter"

@@ -1,0 +1,24 @@
+# credentials
+.env
+
+# ground station catalogue additions
+skills/ops-ground-stations-catalogue/data/custom_ground_stations.json
+
+# spacecraft catalogue additions
+skills/ops-spacecraft-catalogue/data/custom_spacecraft.json
+
+# ops-orbit-plotter outputs
+output/
+
+# osx
+.DS_Store
+
+# IDEs
+.vscode/
+
+# local act — machine-specific Docker/Colima socket workaround
+.actrc
+
+# other
+__pycache__/
+*.local.md

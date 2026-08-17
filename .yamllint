@@ -1,0 +1,6 @@
+# yamllint config for the YAML frontmatter block inside skills/*/SKILL.md.
+extends: default
+
+rules:
+  document-start: disable
+  line-length: disable

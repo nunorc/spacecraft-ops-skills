@@ -1,0 +1,17 @@
+[
+  {"name": "ESAC", "lat": 40.4438, "lon": -3.9529, "elev_m": 910.0, "aliases": [], "group": "ESA"},
+  {"name": "ESOC", "lat": 49.8713, "lon": 8.6222, "elev_m": 120.0, "aliases": ["esa", "esoc-1"], "group": "ESA"},
+  {"name": "ESRIN", "lat": 41.8925, "lon": 12.6752, "elev_m": 600.0, "aliases": [], "group": "ESA"},
+  {"name": "Kiruna", "lat": 67.8600, "lon": 20.9700, "elev_m": 400.0, "aliases": [], "group": "ESA"},
+  {"name": "Maspalomas", "lat": 27.7629, "lon": -15.6338, "elev_m": 205.0, "aliases": [], "group": "ESA"},
+  {"name": "Cebreros", "lat": 40.4527, "lon": -4.3675, "elev_m": 794.0, "aliases": [], "group": "ESA"},
+  {"name": "New Norcia", "lat": -31.0483, "lon": 116.1914, "elev_m": 252.0, "aliases": [], "group": "ESA"},
+  {"name": "Malargue", "lat": -35.7758, "lon": -69.3984, "elev_m": 1550.0, "aliases": [], "group": "ESA"},
+  {"name": "Goldstone", "lat": 35.4267, "lon": -116.8900, "elev_m": 1001.0, "aliases": ["dss-14", "dss14"], "group": "NASA/CNES"},
+  {"name": "Canberra DSS", "lat": -35.4017, "lon": 148.9817, "elev_m": 688.0, "aliases": [], "group": "NASA/CNES"},
+  {"name": "Madrid DSS", "lat": 40.4313, "lon": -4.2480, "elev_m": 777.0, "aliases": [], "group": "NASA/CNES"},
+  {"name": "Kourou", "lat": 5.2511, "lon": -52.8036, "elev_m": 14.0, "aliases": [], "group": "NASA/CNES"},
+  {"name": "Cape Canaveral SFS", "lat": 28.4889, "lon": -80.5778, "elev_m": 3.0, "aliases": ["ksc", "kennedy"], "group": "NASA/CNES"},
+  {"name": "Vandenberg SFB", "lat": 34.7420, "lon": -120.5724, "elev_m": 100.0, "aliases": ["vafb"], "group": "NASA/CNES"},
+  {"name": "TU Graz", "lat": 47.0670, "lon": 15.4933, "elev_m": 485.0, "aliases": ["tugraz", "graz"], "group": "Universities"}
+]

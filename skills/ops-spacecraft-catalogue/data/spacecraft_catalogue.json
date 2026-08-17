@@ -1,0 +1,18 @@
+[
+  {"name": "ISS (ZARYA)", "norad_id": 25544, "description": "International Space Station", "aliases": ["iss", "zarya", "international space station"], "group": "Space stations"},
+  {"name": "SENTINEL-1A", "norad_id": 39634, "description": "ESA C-band SAR", "aliases": ["s1a"], "group": "ESA Earth observation"},
+  {"name": "SENTINEL-1B", "norad_id": 41456, "description": "ESA C-band SAR", "aliases": ["s1b"], "group": "ESA Earth observation"},
+  {"name": "SENTINEL-2A", "norad_id": 40697, "description": "ESA optical multispectral", "aliases": ["s2a"], "group": "ESA Earth observation"},
+  {"name": "SENTINEL-2B", "norad_id": 42063, "description": "ESA optical multispectral", "aliases": ["s2b"], "group": "ESA Earth observation"},
+  {"name": "SENTINEL-3A", "norad_id": 41335, "description": "ESA ocean/land", "aliases": ["s3a"], "group": "ESA Earth observation"},
+  {"name": "SENTINEL-3B", "norad_id": 43437, "description": "ESA ocean/land", "aliases": ["s3b"], "group": "ESA Earth observation"},
+  {"name": "SENTINEL-5P", "norad_id": 42969, "description": "ESA atmospheric monitoring", "aliases": ["s5p"], "group": "ESA Earth observation"},
+  {"name": "SENTINEL-6A", "norad_id": 46984, "description": "ESA/NASA ocean altimetry (Michael Freilich)", "aliases": ["s6a", "sentinel-6"], "group": "ESA Earth observation"},
+  {"name": "SWARM-A", "norad_id": 39452, "description": "ESA geomagnetic field", "aliases": [], "group": "ESA Earth observation"},
+  {"name": "SWARM-B", "norad_id": 39451, "description": "ESA geomagnetic field", "aliases": [], "group": "ESA Earth observation"},
+  {"name": "SWARM-C", "norad_id": 39453, "description": "ESA geomagnetic field", "aliases": [], "group": "ESA Earth observation"},
+  {"name": "AEOLUS", "norad_id": 43600, "description": "ESA wind profiler", "aliases": [], "group": "ESA Earth observation"},
+  {"name": "CRYOSAT 2", "norad_id": 36508, "description": "ESA ice/ocean altimetry", "aliases": ["cryosat", "cryosat-2"], "group": "ESA Earth observation"},
+  {"name": "EARTHCARE", "norad_id": 59053, "description": "ESA/JAXA cloud/aerosol", "aliases": [], "group": "ESA Earth observation"},
+  {"name": "OPS-SAT PRETTY", "norad_id": 58023, "description": "ESA passive reflectometry & dosimetry", "aliases": ["pretty", "ops-sat-pretty"], "group": "ESA Earth observation"}
+]

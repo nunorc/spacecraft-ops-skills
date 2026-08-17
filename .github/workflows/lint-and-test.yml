@@ -1,0 +1,68 @@
+name: lint-and-test
+
+on: push
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v3
+
+      - name: ops-orbit-propagator
+        run: uv run --with pytest --with skyfield --with tabulate pytest skills/ops-orbit-propagator/tests/test_propagate.py -v
+
+      - name: ops-ground-stations-catalogue
+        run: uv run --with pytest pytest skills/ops-ground-stations-catalogue/tests/test_manage_ground_stations.py -v
+
+      - name: ops-spacecraft-catalogue
+        run: uv run --with pytest pytest skills/ops-spacecraft-catalogue/tests/test_manage_spacecraft.py -v
+
+      - name: ops-tle-fetcher
+        run: uv run --with pytest --with requests --with python-dotenv pytest skills/ops-tle-fetcher/tests/test_fetch_tle.py -v
+
+      - name: ops-orbit-plotter
+        run: uv run --with pytest --with skyfield --with numpy --with matplotlib --with python-dotenv pytest skills/ops-orbit-plotter/tests/test_plot_orbits.py -v
+
+  pylint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v3
+
+      - name: ops-orbit-propagator
+        run: uv run --with pylint --with skyfield --with tabulate pylint skills/ops-orbit-propagator/scripts/propagate_orbits.py
+
+      - name: ops-ground-stations-catalogue
+        run: uv run --with pylint pylint skills/ops-ground-stations-catalogue/scripts/manage_ground_stations.py
+
+      - name: ops-spacecraft-catalogue
+        run: uv run --with pylint pylint skills/ops-spacecraft-catalogue/scripts/manage_spacecraft.py
+
+      - name: ops-tle-fetcher
+        run: uv run --with pylint --with requests --with python-dotenv pylint skills/ops-tle-fetcher/scripts/fetch_tle.py
+
+      - name: ops-orbit-plotter
+        run: uv run --with pylint --with skyfield --with numpy --with matplotlib --with python-dotenv --with cartopy pylint skills/ops-orbit-plotter/scripts/plot_orbits.py
+
+  yamllint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v3
+
+      - name: Lint YAML frontmatter in skills/**/*.md
+        run: |
+          lint_status=0
+          while IFS= read -r -d '' f; do
+            echo "::group::$f"
+            if ! awk 'BEGIN{c=0} /^---[[:space:]]*$/{c++; next} c==1{print} c==2{exit}' "$f" \
+                | uv run --with yamllint yamllint -c .yamllint -; then
+              lint_status=1
+            fi
+            echo "::endgroup::"
+          done < <(find skills -name '*.md' -print0)
+          exit "$lint_status"
